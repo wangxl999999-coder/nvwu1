@@ -1,4 +1,10 @@
 <view class="container">
+  <canvas 
+    type="2d" 
+    id="qrTempCanvas" 
+    style="position: fixed; left: -9999rpx; top: -9999rpx; width: 300px; height: 300px;"
+  ></canvas>
+
   <view class="result-card card animate-fadeIn">
     <view class="result-badge {{gameResult.isWinner ? 'winner' : 'loser'}}">
       <text wx:if="{{gameResult.isWinner}}">🏆 胜利</text>
@@ -87,9 +93,16 @@
   <view class="qr-section card">
     <view class="qr-title">扫码加入游戏</view>
     <view class="qr-code">
-      <view class="qr-placeholder">
+      <image 
+        wx:if="{{qrCodeImage}}" 
+        class="qr-real" 
+        src="{{qrCodeImage}}" 
+        mode="aspectFit"
+        show-menu-by-longpress="true"
+      />
+      <view wx:else class="qr-placeholder">
         <text class="qr-icon">📱</text>
-        <text class="qr-text">小程序码</text>
+        <text class="qr-text">生成中...</text>
       </view>
     </view>
     <view class="qr-desc">长按识别二维码，一起来玩「女巫的毒药」</view>
