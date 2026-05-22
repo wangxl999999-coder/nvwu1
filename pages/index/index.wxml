@@ -1,0 +1,152 @@
+<view class="container">
+  <view class="hero-section">
+    <view class="game-logo animate-pulse">🧙‍♀️</view>
+    <view class="title">女巫的毒药</view>
+    <view class="subtitle">小心！有一个道具被下了毒...</view>
+  </view>
+
+  <view class="user-card card" wx:if="{{userInfo}}">
+    <view class="user-avatar">👤</view>
+    <view class="user-info">
+      <view class="user-nickname">{{userInfo.nickname}}</view>
+      <view class="user-stats">
+        <text>本周胜率：{{weekWinRate}}%</text>
+        <text>|</text>
+        <text>总场次：{{userInfo.totalGames}}</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="game-modes">
+    <view class="mode-card card" bindtap="createRoom">
+      <view class="mode-icon">🏠</view>
+      <view class="mode-title">创建房间</view>
+      <view class="mode-desc">邀请好友一起玩</view>
+    </view>
+    
+    <view class="mode-card card" bindtap="joinRoom">
+      <view class="mode-icon">🚪</view>
+      <view class="mode-title">加入房间</view>
+      <view class="mode-desc">输入房间号加入</view>
+    </view>
+
+    <view class="mode-card card" bindtap="quickMatch">
+      <view class="mode-icon">⚡</view>
+      <view class="mode-title">快速匹配</view>
+      <view class="mode-desc">随机匹配对手</view>
+    </view>
+  </view>
+
+  <view class="bottom-actions">
+    <view class="action-btn btn-outline" bindtap="goRanking">
+      <text>🏆</text>
+      <text>排行榜</text>
+    </view>
+    <view class="action-btn btn-outline" bindtap="showRules">
+      <text>📖</text>
+      <text>游戏规则</text>
+    </view>
+  </view>
+
+  <view class="room-modal" wx:if="{{showRoomModal}}" catchtouchmove="true">
+    <view class="modal-content card">
+      <view class="modal-title">创建房间</view>
+      <view class="form-group">
+        <view class="label">玩家人数</view>
+        <view class="player-count">
+          <view class="count-btn {{playerCount === 2 ? 'active' : ''}}" bindtap="setPlayerCount" data-count="2">2人</view>
+          <view class="count-btn {{playerCount === 3 ? 'active' : ''}}" bindtap="setPlayerCount" data-count="3">3人</view>
+          <view class="count-btn {{playerCount === 4 ? 'active' : ''}}" bindtap="setPlayerCount" data-count="4">4人</view>
+        </view>
+      </view>
+      <view class="form-group">
+        <view class="label">惩罚模式</view>
+        <view class="punishment-types">
+          <view class="type-btn {{punishmentTypes.performance ? 'active' : ''}}" bindtap="togglePunishmentType" data-type="performance">
+            <text>🎭</text>
+            <text>表演</text>
+          </view>
+          <view class="type-btn {{punishmentTypes.truth ? 'active' : ''}}" bindtap="togglePunishmentType" data-type="truth">
+            <text>💬</text>
+            <text>真心话</text>
+          </view>
+          <view class="type-btn {{punishmentTypes.physical ? 'active' : ''}}" bindtap="togglePunishmentType" data-type="physical">
+            <text>🎁</text>
+            <text>实物</text>
+          </view>
+        </view>
+      </view>
+      <view class="form-group">
+        <view class="label">道具类型</view>
+        <view class="item-types">
+          <view class="type-btn {{itemTypes.food ? 'active' : ''}}" bindtap="toggleItemType" data-type="food">
+            <text>🍔</text>
+            <text>美食</text>
+          </view>
+          <view class="type-btn {{itemTypes.daily ? 'active' : ''}}" bindtap="toggleItemType" data-type="daily">
+            <text>📱</text>
+            <text>日常</text>
+          </view>
+        </view>
+      </view>
+      <view class="modal-actions">
+        <view class="btn-outline" bindtap="closeRoomModal">取消</view>
+        <view class="btn-primary" bindtap="confirmCreateRoom">创建</view>
+      </view>
+    </view>
+  </view>
+
+  <view class="room-modal" wx:if="{{showJoinModal}}" catchtouchmove="true">
+    <view class="modal-content card">
+      <view class="modal-title">加入房间</view>
+      <view class="form-group">
+        <view class="label">输入房间号</view>
+        <input class="room-input" placeholder="请输入6位房间号" maxlength="6" value="{{roomInput}}" bindinput="onRoomInput" />
+      </view>
+      <view class="modal-actions">
+        <view class="btn-outline" bindtap="closeJoinModal">取消</view>
+        <view class="btn-primary" bindtap="confirmJoinRoom">加入</view>
+      </view>
+    </view>
+  </view>
+
+  <view class="room-modal" wx:if="{{showRulesModal}}" catchtouchmove="true">
+    <view class="modal-content card rules-modal">
+      <view class="modal-title">游戏规则</view>
+      <view class="rules-content">
+        <view class="rule-item">
+          <text class="rule-num">1</text>
+          <text class="rule-text">玩家轮流在道具池中秘密选择1个道具设为毒药</text>
+        </view>
+        <view class="rule-item">
+          <text class="rule-num">2</text>
+          <text class="rule-text">然后轮流从公共道具池中选择道具</text>
+        </view>
+        <view class="rule-item">
+          <text class="rule-num">3</text>
+          <text class="rule-text">选中对方设置的毒药即为中毒，直接失败</text>
+        </view>
+        <view class="rule-item">
+          <text class="rule-num">4</text>
+          <text class="rule-text">先中毒的一方失败，另一方获胜</text>
+        </view>
+        <view class="rule-item">
+          <text class="rule-num">5</text>
+          <text class="rule-text">失败者需要接受惩罚</text>
+        </view>
+      </view>
+      <view class="modal-actions">
+        <view class="btn-primary" bindtap="closeRulesModal">知道了</view>
+      </view>
+    </view>
+  </view>
+
+  <view class="matching-modal" wx:if="{{showMatching}}">
+    <view class="matching-content">
+      <view class="matching-icon animate-pulse">🔮</view>
+      <view class="matching-text">正在匹配对手...</view>
+      <view class="matching-tip">请稍候，女巫正在调配毒药</view>
+      <view class="btn-outline" bindtap="cancelMatching">取消匹配</view>
+    </view>
+  </view>
+</view>

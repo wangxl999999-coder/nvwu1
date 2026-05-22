@@ -1,0 +1,96 @@
+<view class="container">
+  <view class="punishment-header">
+    <view class="punishment-icon animate-pulse">
+      <text wx:if="{{gameResult.isWinner}}">🏆</text>
+      <text wx:else>😈</text>
+    </view>
+    <view class="punishment-title">
+      <text wx:if="{{gameResult.isWinner}}">恭喜获胜！</text>
+      <text wx:else>惩罚时间到！</text>
+    </view>
+    <view class="punishment-subtitle">
+      <text wx:if="{{gameResult.isWinner}}">{{gameResult.loserName}} 需要接受惩罚</text>
+      <text wx:else>你需要接受以下惩罚</text>
+    </view>
+  </view>
+
+  <view class="type-selector">
+    <view class="type-tabs">
+      <view 
+        class="type-tab {{activeType === 'performance' ? 'active' : ''}} {{enabledTypes.performance ? '' : 'disabled'}}"
+        bindtap="switchType"
+        data-type="performance"
+      >
+        <text class="tab-icon">🎭</text>
+        <text class="tab-text">表演</text>
+      </view>
+      <view 
+        class="type-tab {{activeType === 'truth' ? 'active' : ''}} {{enabledTypes.truth ? '' : 'disabled'}}"
+        bindtap="switchType"
+        data-type="truth"
+      >
+        <text class="tab-icon">💬</text>
+        <text class="tab-text">真心话</text>
+      </view>
+      <view 
+        class="type-tab {{activeType === 'physical' ? 'active' : ''}} {{enabledTypes.physical ? '' : 'disabled'}}"
+        bindtap="switchType"
+        data-type="physical"
+      >
+        <text class="tab-icon">🎁</text>
+        <text class="tab-text">实物</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="punishment-card card animate-fadeIn" wx:if="{{currentPunishment}}">
+    <view class="punishment-emoji">{{currentPunishment.emoji}}</view>
+    <view class="punishment-name">{{currentPunishment.name}}</view>
+    <view class="punishment-desc">{{currentPunishment.desc}}</view>
+    
+    <view class="type-badge" wx:if="{{currentPunishment.type === 'performance'}}">表演类</view>
+    <view class="type-badge truth" wx:if="{{currentPunishment.type === 'truth'}}">真心话</view>
+    <view class="type-badge physical" wx:if="{{currentPunishment.type === 'physical'}}">实物类</view>
+  </view>
+
+  <view class="punishment-actions">
+    <view class="action-row">
+      <view class="btn-secondary" bindtap="rerollPunishment">
+        <text>🎲</text>
+        <text>换一个</text>
+      </view>
+      <view class="btn-primary" bindtap="acceptPunishment">
+        <text>✅</text>
+        <text>接受惩罚</text>
+      </view>
+    </view>
+    
+    <view class="punishment-list-section" wx:if="{{typeList.length > 0}}">
+      <view class="list-title">
+        <text>📋</text>
+        <text>{{activeTypeName}}惩罚列表</text>
+        <text class="list-count">({{typeList.length}}个)</text>
+      </view>
+      <scroll-view class="list-scroll" scroll-y>
+        <view 
+          class="list-item {{item.id === currentPunishment.id ? 'selected' : ''}}"
+          wx:for="{{typeList}}"
+          wx:key="id"
+          bindtap="selectPunishment"
+          data-id="{{item.id}}"
+        >
+          <text class="list-emoji">{{item.emoji}}</text>
+          <text class="list-name">{{item.name}}</text>
+          <text class="list-check" wx:if="{{item.id === currentPunishment.id}}">✓</text>
+        </view>
+      </scroll-view>
+    </view>
+  </view>
+
+  <view class="bottom-actions">
+    <view class="btn-outline" bindtap="skipPunishment">跳过惩罚</view>
+    <view class="btn-primary" bindtap="goResult">
+      查看结果 & 分享
+    </view>
+  </view>
+</view>

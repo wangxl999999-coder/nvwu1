@@ -1,0 +1,350 @@
+.container {
+  padding: 20rpx;
+  min-height: 100vh;
+}
+
+.game-header {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 20rpx;
+  padding: 20rpx;
+  margin-bottom: 20rpx;
+}
+
+.room-info {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 10rpx;
+  gap: 10rpx;
+}
+
+.room-label {
+  font-size: 24rpx;
+  opacity: 0.8;
+}
+
+.room-id {
+  font-size: 36rpx;
+  font-weight: bold;
+  letter-spacing: 8rpx;
+  color: #ffd700;
+}
+
+.copy-btn {
+  background: rgba(255, 255, 255, 0.2);
+  padding: 8rpx 20rpx;
+  border-radius: 20rpx;
+  font-size: 24rpx;
+  margin-left: 10rpx;
+}
+
+.game-phase {
+  text-align: center;
+  font-size: 28rpx;
+  font-weight: bold;
+  color: #ffd700;
+}
+
+.players-bar {
+  display: flex;
+  justify-content: space-around;
+  margin-bottom: 30rpx;
+  padding: 20rpx;
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 20rpx;
+}
+
+.player-item {
+  text-align: center;
+  padding: 16rpx;
+  border-radius: 16rpx;
+  transition: all 0.3s ease;
+  opacity: 0.6;
+}
+
+.player-item.active {
+  background: rgba(255, 215, 0, 0.2);
+  opacity: 1;
+  transform: scale(1.05);
+}
+
+.player-avatar {
+  font-size: 60rpx;
+  margin-bottom: 8rpx;
+}
+
+.player-name {
+  font-size: 24rpx;
+  font-weight: bold;
+  margin-bottom: 4rpx;
+}
+
+.player-status {
+  font-size: 20rpx;
+  opacity: 0.8;
+}
+
+.waiting-section {
+  text-align: center;
+  padding: 80rpx 40rpx;
+}
+
+.waiting-icon {
+  font-size: 160rpx;
+  margin-bottom: 30rpx;
+}
+
+.waiting-title {
+  font-size: 40rpx;
+  font-weight: bold;
+  margin-bottom: 16rpx;
+}
+
+.waiting-desc {
+  font-size: 28rpx;
+  opacity: 0.8;
+  margin-bottom: 30rpx;
+}
+
+.invite-tip {
+  background: rgba(255, 215, 0, 0.1);
+  border: 2rpx solid rgba(255, 215, 0, 0.3);
+  border-radius: 16rpx;
+  padding: 20rpx;
+  font-size: 24rpx;
+  line-height: 1.6;
+}
+
+.setup-section {
+  padding: 20rpx;
+}
+
+.setup-title {
+  font-size: 36rpx;
+  font-weight: bold;
+  text-align: center;
+  margin-bottom: 10rpx;
+}
+
+.setup-desc {
+  font-size: 26rpx;
+  text-align: center;
+  opacity: 0.8;
+  margin-bottom: 30rpx;
+}
+
+.items-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20rpx;
+  margin-bottom: 30rpx;
+}
+
+.item-card {
+  background: rgba(255, 255, 255, 0.12);
+  border-radius: 20rpx;
+  padding: 24rpx 16rpx;
+  text-align: center;
+  position: relative;
+  border: 3rpx solid rgba(255, 255, 255, 0.15);
+  transition: all 0.3s ease;
+}
+
+.item-card:active {
+  transform: scale(0.95);
+}
+
+.item-card.selected {
+  background: rgba(255, 107, 107, 0.3);
+  border-color: #ff6b6b;
+}
+
+.item-card.poisoned {
+  background: rgba(0, 255, 0, 0.3);
+  border-color: #00ff00;
+}
+
+.item-emoji {
+  font-size: 64rpx;
+  margin-bottom: 10rpx;
+}
+
+.item-name {
+  font-size: 24rpx;
+  font-weight: 500;
+}
+
+.poison-mark {
+  position: absolute;
+  top: 10rpx;
+  right: 10rpx;
+  font-size: 36rpx;
+}
+
+.selected-mark {
+  position: absolute;
+  top: 10rpx;
+  right: 10rpx;
+  font-size: 28rpx;
+}
+
+.btn-primary.disabled {
+  opacity: 0.5;
+}
+
+.setup-tip {
+  text-align: center;
+  font-size: 26rpx;
+  color: #ffd700;
+  margin-top: 20rpx;
+}
+
+.playing-section {
+  padding: 20rpx;
+}
+
+.turn-indicator {
+  text-align: center;
+  padding: 24rpx;
+  border-radius: 20rpx;
+  margin-bottom: 20rpx;
+  font-weight: bold;
+}
+
+.turn-indicator.my-turn {
+  background: linear-gradient(135deg, rgba(255, 107, 107, 0.3), rgba(238, 90, 36, 0.3));
+  border: 2rpx solid rgba(255, 107, 107, 0.5);
+}
+
+.turn-indicator.other-turn {
+  background: rgba(255, 255, 255, 0.1);
+  border: 2rpx solid rgba(255, 255, 255, 0.2);
+}
+
+.turn-text {
+  font-size: 32rpx;
+}
+
+.round-info {
+  display: flex;
+  justify-content: space-between;
+  padding: 16rpx 30rpx;
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 16rpx;
+  margin-bottom: 20rpx;
+  font-size: 26rpx;
+}
+
+.history-section {
+  margin-top: 30rpx;
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 16rpx;
+  padding: 20rpx;
+}
+
+.history-title {
+  font-size: 28rpx;
+  font-weight: bold;
+  margin-bottom: 16rpx;
+}
+
+.history-list {
+  max-height: 300rpx;
+  overflow-y: auto;
+}
+
+.history-item {
+  display: flex;
+  align-items: center;
+  padding: 12rpx 0;
+  border-bottom: 1rpx solid rgba(255, 255, 255, 0.1);
+  gap: 16rpx;
+}
+
+.history-item:last-child {
+  border-bottom: none;
+}
+
+.history-player {
+  font-size: 24rpx;
+  min-width: 120rpx;
+  color: #ffd700;
+}
+
+.history-emoji {
+  font-size: 32rpx;
+}
+
+.history-name {
+  font-size: 24rpx;
+  opacity: 0.9;
+}
+
+.result-section {
+  text-align: center;
+  padding: 40rpx 20rpx;
+}
+
+.result-icon {
+  font-size: 160rpx;
+  margin-bottom: 30rpx;
+}
+
+.result-title {
+  font-size: 48rpx;
+  font-weight: bold;
+  margin-bottom: 16rpx;
+}
+
+.result-desc {
+  font-size: 28rpx;
+  opacity: 0.8;
+  margin-bottom: 40rpx;
+}
+
+.poison-reveal {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 20rpx;
+  padding: 30rpx;
+  margin-bottom: 40rpx;
+}
+
+.reveal-title {
+  font-size: 32rpx;
+  font-weight: bold;
+  margin-bottom: 20rpx;
+}
+
+.reveal-items {
+  display: flex;
+  flex-direction: column;
+  gap: 16rpx;
+}
+
+.reveal-item {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16rpx;
+  padding: 16rpx;
+  background: rgba(255, 107, 107, 0.2);
+  border-radius: 12rpx;
+}
+
+.reveal-player {
+  font-size: 26rpx;
+  color: #ffd700;
+  min-width: 120rpx;
+}
+
+.reveal-emoji {
+  font-size: 40rpx;
+}
+
+.reveal-name {
+  font-size: 26rpx;
+}
+
+.result-actions {
+  margin-top: 40rpx;
+}

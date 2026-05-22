@@ -1,0 +1,108 @@
+<view class="container">
+  <view class="ranking-header">
+    <view class="header-icon">🏆</view>
+    <view class="header-title">本周胜率排行</view>
+    <view class="header-desc">每周一凌晨0点更新</view>
+  </view>
+
+  <view class="top-three">
+    <view class="top-item second" wx:if="{{rankingList[1]}}" bindtap="viewPlayer" data-player="{{rankingList[1]}}">
+      <view class="rank-badge">2</view>
+      <view class="player-avatar">{{rankingList[1].avatar || '👤'}}</view>
+      <view class="player-name">{{rankingList[1].nickname}}</view>
+      <view class="win-rate">{{rankingList[1].winRate}}%</view>
+      <view class="games">{{rankingList[1].weekWins}}胜/{{rankingList[1].weekGames}}场</view>
+    </view>
+
+    <view class="top-item first" wx:if="{{rankingList[0]}}" bindtap="viewPlayer" data-player="{{rankingList[0]}}">
+      <view class="crown">👑</view>
+      <view class="rank-badge">1</view>
+      <view class="player-avatar">{{rankingList[0].avatar || '👤'}}</view>
+      <view class="player-name">{{rankingList[0].nickname}}</view>
+      <view class="win-rate">{{rankingList[0].winRate}}%</view>
+      <view class="games">{{rankingList[0].weekWins}}胜/{{rankingList[0].weekGames}}场</view>
+    </view>
+
+    <view class="top-item third" wx:if="{{rankingList[2]}}" bindtap="viewPlayer" data-player="{{rankingList[2]}}">
+      <view class="rank-badge">3</view>
+      <view class="player-avatar">{{rankingList[2].avatar || '👤'}}</view>
+      <view class="player-name">{{rankingList[2].nickname}}</view>
+      <view class="win-rate">{{rankingList[2].winRate}}%</view>
+      <view class="games">{{rankingList[2].weekWins}}胜/{{rankingList[2].weekGames}}场</view>
+    </view>
+  </view>
+
+  <view class="ranking-list card">
+    <view class="list-header">
+      <text class="col-rank">排名</text>
+      <text class="col-player">玩家</text>
+      <text class="col-rate">胜率</text>
+      <text class="col-games">场次</text>
+    </view>
+    
+    <view class="list-body">
+      <view 
+        class="list-item {{item.isCurrentUser ? 'current-user' : ''}} {{index % 2 === 0 ? 'even' : ''}}" 
+        wx:for="{{rankingList}}" 
+        wx:for-index="index"
+        wx:key="id"
+        wx:if="{{index >= 3}}"
+        bindtap="viewPlayer"
+        data-player="{{item}}"
+      >
+        <view class="col-rank">
+          <text class="rank-number">{{item.rank}}</text>
+        </view>
+        <view class="col-player">
+          <text class="player-avatar">{{item.avatar || '👤'}}</text>
+          <text class="player-name">{{item.nickname}}</text>
+          <text class="current-tag" wx:if="{{item.isCurrentUser}}">(我)</text>
+        </view>
+        <view class="col-rate">
+          <text class="win-rate">{{item.winRate}}%</text>
+        </view>
+        <view class="col-games">
+          <text class="games-text">{{item.weekWins}}胜/{{item.weekGames}}场</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="empty-state" wx:if="{{rankingList.length === 0}}">
+      <view class="empty-icon">📊</view>
+      <view class="empty-text">暂无排行数据</view>
+      <view class="empty-desc">快去玩游戏，争取上榜吧！</view>
+    </view>
+  </view>
+
+  <view class="my-ranking card" wx:if="{{myRanking}}">
+    <view class="my-rank-title">我的排名</view>
+    <view class="my-rank-info">
+      <view class="my-rank-number">
+        <text class="rank-badge {{myRanking.rank <= 3 ? 'top' + myRanking.rank : ''}}">{{myRanking.rank}}</text>
+      </view>
+      <view class="my-rank-detail">
+        <view class="my-name">{{myRanking.nickname}}</view>
+        <view class="my-stats">
+          <text>胜率：{{myRanking.winRate}}%</text>
+          <text>胜场：{{myRanking.weekWins}}</text>
+          <text>场次：{{myRanking.weekGames}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="ranking-tips">
+    <view class="tip-item">
+      <text class="tip-icon">💡</text>
+      <text class="tip-text">排行根据本周胜率排序，胜率相同则按胜场数排序</text>
+    </view>
+    <view class="tip-item">
+      <text class="tip-icon">📅</text>
+      <text class="tip-text">每周一凌晨自动重置本周数据</text>
+    </view>
+  </view>
+
+  <view class="btn-primary mt-30" bindtap="refreshRanking">
+    🔄 刷新排行
+  </view>
+</view>

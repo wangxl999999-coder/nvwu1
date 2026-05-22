@@ -1,0 +1,200 @@
+.container {
+  padding: 30rpx;
+  min-height: 100vh;
+}
+
+.punishment-header {
+  text-align: center;
+  padding: 40rpx 0;
+}
+
+.punishment-icon {
+  font-size: 140rpx;
+  margin-bottom: 20rpx;
+}
+
+.punishment-title {
+  font-size: 44rpx;
+  font-weight: bold;
+  margin-bottom: 12rpx;
+}
+
+.punishment-subtitle {
+  font-size: 28rpx;
+  opacity: 0.8;
+}
+
+.type-selector {
+  margin-bottom: 30rpx;
+}
+
+.type-tabs {
+  display: flex;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 20rpx;
+  padding: 8rpx;
+}
+
+.type-tab {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 20rpx;
+  border-radius: 16rpx;
+  transition: all 0.3s ease;
+  gap: 8rpx;
+}
+
+.type-tab.active {
+  background: linear-gradient(135deg, #ff6b6b, #ee5a24);
+  box-shadow: 0 4rpx 15rpx rgba(238, 90, 36, 0.4);
+}
+
+.type-tab.disabled {
+  opacity: 0.4;
+  pointer-events: none;
+}
+
+.tab-icon {
+  font-size: 40rpx;
+}
+
+.tab-text {
+  font-size: 26rpx;
+  font-weight: 500;
+}
+
+.punishment-card {
+  text-align: center;
+  padding: 60rpx 40rpx;
+  background: linear-gradient(135deg, rgba(255, 107, 107, 0.2), rgba(238, 90, 36, 0.2));
+  border: 2rpx solid rgba(255, 107, 107, 0.4);
+  position: relative;
+}
+
+.punishment-emoji {
+  font-size: 120rpx;
+  margin-bottom: 20rpx;
+}
+
+.punishment-name {
+  font-size: 40rpx;
+  font-weight: bold;
+  margin-bottom: 16rpx;
+}
+
+.punishment-desc {
+  font-size: 28rpx;
+  line-height: 1.6;
+  opacity: 0.9;
+  margin-bottom: 20rpx;
+}
+
+.type-badge {
+  display: inline-block;
+  padding: 8rpx 20rpx;
+  background: linear-gradient(135deg, #ff6b6b, #ee5a24);
+  border-radius: 20rpx;
+  font-size: 22rpx;
+  font-weight: 500;
+}
+
+.type-badge.truth {
+  background: linear-gradient(135deg, #6c5ce7, #a29bfe);
+}
+
+.type-badge.physical {
+  background: linear-gradient(135deg, #00b894, #55efc4);
+}
+
+.punishment-actions {
+  margin-top: 30rpx;
+}
+
+.action-row {
+  display: flex;
+  gap: 20rpx;
+  margin-bottom: 30rpx;
+}
+
+.action-row .btn-secondary,
+.action-row .btn-primary {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10rpx;
+}
+
+.punishment-list-section {
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 20rpx;
+  padding: 20rpx;
+}
+
+.list-title {
+  display: flex;
+  align-items: center;
+  gap: 10rpx;
+  font-size: 28rpx;
+  font-weight: bold;
+  margin-bottom: 16rpx;
+}
+
+.list-count {
+  font-size: 24rpx;
+  opacity: 0.6;
+  font-weight: normal;
+}
+
+.list-scroll {
+  max-height: 400rpx;
+}
+
+.list-item {
+  display: flex;
+  align-items: center;
+  padding: 16rpx;
+  border-radius: 12rpx;
+  margin-bottom: 8rpx;
+  background: rgba(255, 255, 255, 0.05);
+  transition: all 0.3s ease;
+}
+
+.list-item:active {
+  transform: scale(0.98);
+}
+
+.list-item.selected {
+  background: rgba(255, 107, 107, 0.2);
+  border: 2rpx solid rgba(255, 107, 107, 0.4);
+}
+
+.list-emoji {
+  font-size: 36rpx;
+  margin-right: 16rpx;
+}
+
+.list-name {
+  flex: 1;
+  font-size: 26rpx;
+}
+
+.list-check {
+  font-size: 28rpx;
+  color: #ff6b6b;
+  font-weight: bold;
+}
+
+.bottom-actions {
+  display: flex;
+  gap: 20rpx;
+  margin-top: 40rpx;
+}
+
+.bottom-actions .btn-outline,
+.bottom-actions .btn-primary {
+  flex: 1;
+  text-align: center;
+}

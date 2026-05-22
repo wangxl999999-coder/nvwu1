@@ -1,0 +1,18 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/game/game",
+    "pages/punishment/punishment",
+    "pages/result/result",
+    "pages/ranking/ranking"
+  ],
+  "window": {
+    "backgroundTextStyle": "dark",
+    "navigationBarBackgroundColor": "#4a148c",
+    "navigationBarTitleText": "女巫的毒药",
+    "navigationBarTextStyle": "white",
+    "backgroundColor": "#f3e5f5"
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json"
+}

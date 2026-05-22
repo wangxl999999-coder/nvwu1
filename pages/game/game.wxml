@@ -1,0 +1,140 @@
+<view class="container">
+  <view class="game-header">
+    <view class="room-info">
+      <text class="room-label">房间号：</text>
+      <text class="room-id">{{roomId}}</text>
+      <view class="copy-btn" bindtap="copyRoomId">复制</view>
+    </view>
+    <view class="game-phase">
+      <text wx:if="{{gamePhase === 'waiting'}}">等待玩家...</text>
+      <text wx:if="{{gamePhase === 'setup'}}">选择你的毒药</text>
+      <text wx:if="{{gamePhase === 'playing'}}">{{isMyTurn ? '轮到你了' : '对方选择中...'}}</text>
+      <text wx:if="{{gamePhase === 'ended'}}">游戏结束</text>
+    </view>
+  </view>
+
+  <view class="players-bar">
+    <view class="player-item {{currentPlayerIndex === 0 ? 'active' : ''}}" wx:for="{{players}}" wx:key="id">
+      <view class="player-avatar">{{item.avatar || '👤'}}</view>
+      <view class="player-name">{{item.nickname}}</view>
+      <view class="player-status" wx:if="{{gamePhase === 'setup'}}">
+        {{item.poisonSet ? '✅ 已设置' : '⏳ 设置中'}}
+      </view>
+      <view class="player-status" wx:if="{{gamePhase === 'playing' && item.isDead}}">
+        💀 已中毒
+      </view>
+    </view>
+  </view>
+
+  <view class="waiting-section" wx:if="{{gamePhase === 'waiting'}}">
+    <view class="waiting-icon animate-pulse">🔮</view>
+    <view class="waiting-title">等待其他玩家加入</view>
+    <view class="waiting-desc">已加入 {{players.length}} / {{playerCount}} 人</view>
+    <view class="invite-tip">
+      <text>💡 提示：将房间号 {{roomId}} 分享给好友，邀请他们加入</text>
+    </view>
+    <view class="btn-primary mt-30" bindtap="startGame" wx:if="{{isHost && players.length >= 2}}">
+      开始游戏
+    </view>
+    <view class="btn-outline mt-20" bindtap="simulateJoin" wx:if="{{isHost && players.length < playerCount}}">
+      模拟加入玩家（测试）
+    </view>
+  </view>
+
+  <view class="setup-section" wx:if="{{gamePhase === 'setup'}}">
+    <view class="setup-title">🧪 秘密选择一个道具设为毒药</view>
+    <view class="setup-desc">对方选中这个道具就会中毒失败！</view>
+    <view class="items-grid">
+      <view 
+        class="item-card {{selectedPoisonId === item.id ? 'selected poison-glow' : ''}}" 
+        wx:for="{{myItems}}" 
+        wx:key="id"
+        bindtap="selectPoison"
+        data-id="{{item.id}}"
+      >
+        <view class="item-emoji">{{item.emoji}}</view>
+        <view class="item-name">{{item.name}}</view>
+        <view class="poison-mark" wx:if="{{selectedPoisonId === item.id}}">☠️</view>
+      </view>
+    </view>
+    <view class="btn-primary mt-30 {{!selectedPoisonId ? 'disabled' : ''}}" bindtap="confirmPoison">
+      确认设置毒药
+    </view>
+    <view class="setup-tip" wx:if="{{!allPoisonSet}}">
+      等待其他玩家设置毒药...
+    </view>
+  </view>
+
+  <view class="playing-section" wx:if="{{gamePhase === 'playing'}}">
+    <view class="turn-indicator {{isMyTurn ? 'my-turn' : 'other-turn'}}">
+      <text class="turn-text">{{isMyTurn ? '🎯 轮到你选择道具' : '⏳ 对方正在选择...'}}</text>
+    </view>
+
+    <view class="round-info">
+      <text>第 {{round}} 轮</text>
+      <text>已选 {{selectedItems.length}} 个道具</text>
+    </view>
+
+    <view class="items-grid">
+      <view 
+        class="item-card {{item.selected ? 'selected' : ''}} {{item.isPoison && item.revealed ? 'poisoned' : ''}}" 
+        wx:for="{{publicItems}}" 
+        wx:key="id"
+        bindtap="selectItem"
+        data-id="{{item.id}}"
+      >
+        <view class="item-emoji">{{item.emoji}}</view>
+        <view class="item-name">{{item.name}}</view>
+        <view class="selected-mark" wx:if="{{item.selected}}">
+          <text wx:if="{{!item.isPoison}}">✅</text>
+          <text wx:if="{{item.isPoison && item.revealed}}">☠️</text>
+          <text wx:if="{{item.selectedBy}}">{{item.selectedBy}}</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="history-section" wx:if="{{selectedItems.length > 0}}">
+      <view class="history-title">选择历史</view>
+      <view class="history-list">
+        <view class="history-item" wx:for="{{selectedItems}}" wx:key="id">
+          <text class="history-player">{{item.playerName}}</text>
+          <text class="history-emoji">{{item.emoji}}</text>
+          <text class="history-name">{{item.name}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="result-section" wx:if="{{gamePhase === 'ended'}}">
+    <view class="result-icon animate-pulse">
+      <text wx:if="{{isWinner}}">🎉</text>
+      <text wx:else>💀</text>
+    </view>
+    <view class="result-title">
+      <text wx:if="{{isWinner}}">恭喜你赢了！</text>
+      <text wx:else>很遗憾，你中毒了...</text>
+    </view>
+    <view class="result-desc">
+      <text wx:if="{{isWinner}}">{{loserName}} 选中了你的毒药！</text>
+      <text wx:else>你选中了 {{winnerName}} 设置的毒药！</text>
+    </view>
+    <view class="poison-reveal">
+      <view class="reveal-title">💊 毒药揭晓</view>
+      <view class="reveal-items">
+        <view class="reveal-item" wx:for="{{poisonItems}}" wx:key="playerId">
+          <text class="reveal-player">{{item.playerName}}</text>
+          <text class="reveal-emoji">{{item.emoji}}</text>
+          <text class="reveal-name">{{item.name}}</text>
+        </view>
+      </view>
+    </view>
+    <view class="result-actions">
+      <view class="btn-primary" bindtap="goPunishment">
+        {{isWinner ? '查看惩罚' : '接受惩罚'}}
+      </view>
+      <view class="btn-outline mt-20" bindtap="backToHome">
+        返回首页
+      </view>
+    </view>
+  </view>
+</view>

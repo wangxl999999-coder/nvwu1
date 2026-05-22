@@ -1,0 +1,97 @@
+<view class="container">
+  <view class="result-card card animate-fadeIn">
+    <view class="result-badge {{gameResult.isWinner ? 'winner' : 'loser'}}">
+      <text wx:if="{{gameResult.isWinner}}">🏆 胜利</text>
+      <text wx:else>💀 中毒</text>
+    </view>
+    
+    <view class="vs-section">
+      <view class="player-result">
+        <view class="player-avatar">{{gameResult.isWinner ? '👑' : '💀'}}</view>
+        <view class="player-name">{{gameResult.isWinner ? gameResult.winnerName : gameResult.loserName}}</view>
+        <view class="player-status">{{gameResult.isWinner ? '获胜' : '中毒'}}</view>
+      </view>
+      <view class="vs-text">VS</view>
+      <view class="player-result">
+        <view class="player-avatar">{{gameResult.isWinner ? '💀' : '👑'}}</view>
+        <view class="player-name">{{gameResult.isWinner ? gameResult.loserName : gameResult.winnerName}}</view>
+        <view class="player-status">{{gameResult.isWinner ? '中毒' : '获胜'}}</view>
+      </view>
+    </view>
+
+    <view class="game-info">
+      <view class="info-row">
+        <text class="info-label">对战轮数</text>
+        <text class="info-value">{{gameResult.rounds}} 轮</text>
+      </view>
+      <view class="info-row">
+        <text class="info-label">游戏时长</text>
+        <text class="info-value">{{gameDuration}}</text>
+      </view>
+    </view>
+
+    <view class="poison-reveal-section" wx:if="{{gameResult.poisonItems && gameResult.poisonItems.length > 0}}">
+      <view class="section-title">💊 毒药揭晓</view>
+      <view class="poison-list">
+        <view class="poison-item" wx:for="{{gameResult.poisonItems}}" wx:key="playerId">
+          <text class="poison-player">{{item.playerName}}</text>
+          <text class="poison-emoji">{{item.emoji}}</text>
+          <text class="poison-name">{{item.name}}</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="punishment-section" wx:if="{{gameResult.punishment}}">
+      <view class="section-title">🎭 惩罚内容</view>
+      <view class="punishment-box">
+        <text class="punishment-emoji">{{gameResult.punishment.emoji}}</text>
+        <view class="punishment-info">
+          <text class="punishment-name">{{gameResult.punishment.name}}</text>
+          <text class="punishment-desc">{{gameResult.punishment.desc}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="share-preview card" wx:if="{{showPreview}}">
+    <view class="preview-title">📸 分享图片预览</view>
+    <canvas canvas-id="shareCanvas" class="share-canvas" style="width: 600rpx; height: 800rpx;"></canvas>
+    <view class="preview-actions">
+      <view class="btn-outline" bindtap="closePreview">关闭预览</view>
+      <view class="btn-primary" bindtap="saveImage">保存图片</view>
+    </view>
+  </view>
+
+  <view class="action-buttons">
+    <view class="btn-secondary" bindtap="generateShareImage">
+      <text>📸</text>
+      <text>生成分享图</text>
+    </view>
+    <button class="btn-primary share-btn" open-type="share">
+      <text>🔗</text>
+      <text>分享给好友</text>
+    </button>
+  </view>
+
+  <view class="bottom-actions">
+    <view class="btn-outline" bindtap="playAgain">
+      <text>🔄</text>
+      <text>再来一局</text>
+    </view>
+    <view class="btn-outline" bindtap="backToHome">
+      <text>🏠</text>
+      <text>返回首页</text>
+    </view>
+  </view>
+
+  <view class="qr-section card">
+    <view class="qr-title">扫码加入游戏</view>
+    <view class="qr-code">
+      <view class="qr-placeholder">
+        <text class="qr-icon">📱</text>
+        <text class="qr-text">小程序码</text>
+      </view>
+    </view>
+    <view class="qr-desc">长按识别二维码，一起来玩「女巫的毒药」</view>
+  </view>
+</view>
